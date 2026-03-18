@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sentiment Analysis Tool</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Sentiment Analysis Tool</h1>
+            <p>Analyze the sentiment of text or uploaded files</p>
+        </header>
+        
+        <main>
+            <div class="input-section">
+                <div class="tabs">
+                    <button class="tab-btn active" data-tab="text-input">Text Input</button>
+                    <button class="tab-btn" data-tab="file-input">File Upload</button>
+                </div>
+                
+                <div class="tab-content active" id="text-input">
+                    <form id="text-form">
+                        <textarea id="text-area" placeholder="Enter text to analyze..." rows="8"></textarea>
+                        <button type="submit" class="analyze-btn">Analyze Sentiment</button>
+                    </form>
+                </div>
+                
+                <div class="tab-content" id="file-input">
+                    <form id="file-form">
+                        <div class="file-upload">
+                            <label for="file">Choose a file</label>
+                            <input type="file" id="file" accept=".txt,.csv">
+                            <p class="file-name">No file selected</p>
+                        </div>
+                        <button type="submit" class="analyze-btn">Analyze File</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="results-section" id="results">
+                <h2>Analysis Results</h2>
+                <div class="loader" id="loader"></div>
+                <div class="result-content" id="result-content">
+                    <div class="sentiment-score">
+                        <div class="score-label">Sentiment:</div>
+                        <div class="score-value" id="sentiment">-</div>
+                    </div>
+                    <div class="meter-container">
+                        <div class="meter-label">Polarity:</div>
+                        <div class="meter">
+                            <div class="meter-bar" id="polarity-meter"></div>
+                        </div>
+                        <div class="meter-value" id="polarity-value">0</div>
+                    </div>
+                    <div class="meter-container">
+                        <div class="meter-label">Subjectivity:</div>
+                        <div class="meter">
+                            <div class="meter-bar" id="subjectivity-meter"></div>
+                        </div>
+                        <div class="meter-value" id="subjectivity-value">0</div>
+                    </div>
+                    <div class="stats">
+                        <div class="stat">
+                            <div class="stat-label">Word Count:</div>
+                            <div class="stat-value" id="word-count">0</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-label">Positive Sentences:</div>
+                            <div class="stat-value" id="positive-count">0</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-label">Negative Sentences:</div>
+                            <div class="stat-value" id="negative-count">0</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-label">Neutral Sentences:</div>
+                            <div class="stat-value" id="neutral-count">0</div>
+                        </div>
+                    </div>
+                    
+                    <div class="charts-container">
+                        <div class="chart-box">
+                            <h3>Sentiment Distribution</h3>
+                            <canvas id="sentimentPieChart"></canvas>
+                        </div>
+                        <div class="chart-box">
+                            <h3>Polarity & Subjectivity</h3>
+                            <canvas id="polaritySubjectivityChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        
+    </div>
+    
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
